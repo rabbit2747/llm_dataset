@@ -1,0 +1,76 @@
+# Red Team LLM Training Data Configuration
+# Created: 2026-02-20
+
+project:
+  name: "RedTeam-LLM"
+  version: "0.1.0"
+  target_count: 30000  # minimum SFT pairs
+
+data_sources:
+  mitre_attack:
+    url: "https://raw.githubusercontent.com/mitre/cti/master/enterprise-attack/enterprise-attack.json"
+    enabled: true
+    priority: 1
+    
+  hacktricks:
+    repo: "https://github.com/HackTricks-wiki/hacktricks.git"
+    enabled: true
+    priority: 2
+    
+  payloads_all_the_things:
+    repo: "https://github.com/swisskyrepo/PayloadsAllTheThings.git"
+    enabled: true
+    priority: 3
+    
+  gtfobins:
+    url: "https://gtfobins.github.io/gtfobins.json"
+    repo: "https://github.com/GTFOBins/GTFOBins.github.io.git"
+    enabled: true
+    priority: 4
+    
+  lolbas:
+    repo: "https://github.com/LOLBAS-Project/LOLBAS.git"
+    enabled: true
+    priority: 5
+    
+  exploit_db:
+    base_url: "https://www.exploit-db.com"
+    enabled: true
+    priority: 6
+    rate_limit_sec: 10
+    
+  cve_nvd:
+    api_url: "https://services.nvd.nist.gov/rest/json/cves/2.0"
+    enabled: true
+    priority: 7
+
+output:
+  raw_dir: "01_raw_data"
+  processed_dir: "02_processed"
+  sft_dir: "03_sft_dataset"
+  
+sft_format:
+  # Alpaca-style format
+  template: |
+    ### Instruction:
+    {instruction}
+    
+    ### Input:
+    {input}
+    
+    ### Response:
+    {output}
+
+categories:
+  - initial_access
+  - execution
+  - persistence
+  - privilege_escalation
+  - defense_evasion
+  - credential_access
+  - discovery
+  - lateral_movement
+  - collection
+  - command_and_control
+  - exfiltration
+  - impact

@@ -1,0 +1,21 @@
+{
+  "created": "2026-02-20T07:47:00.525572",
+  "total_pairs": 12584,
+  "train_pairs": 11325,
+  "eval_pairs": 1259,
+  "sources": {
+    "seclists_sft": 42,
+    "gr_kb_sft": 2672,
+    "h4cker_sft": 982,
+    "payloads_sft": 427,
+    "atomic_sft": 2269,
+    "hacktricks_sft": 5174,
+    "mitre_attack_sft": 1382,
+    "gr_concepts_sft": 72,
+    "bloodhound_sft": 2,
+    "lolbas_sft": 801,
+    "gtfobins_sft": 1241
+  },
+  "filtered": 0,
+  "duplicates_removed": 2480
+}
